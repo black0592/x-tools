@@ -1,0 +1,35 @@
+name: build-test
+on:
+  schedule:
+    - cron: "0 5 * * 6"
+  workflow_dispatch: # Enables manually
+  # push:
+  #   branches:
+  #     - master
+
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  DOCKER_IMAGE: ghcr.io/x-tools-author/x-tools-ubuntu-20.04:x86_64
+  QT_VERSION: "6.8.3"
+  QT_MODULES: "qtcharts qtserialbus qtserialport qtwebsockets"
+  QT_ANDROID_KEYSTORE_PATH: res/android/android_release.keystore
+  QT_ANDROID_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+  QT_ANDROID_KEYSTORE_STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_STORE_PASS }}
+  QT_ANDROID_KEYSTORE_KEY_PASS: ${{ secrets.ANDROID_KEYSTORE_KEY_PASS }}
+
+jobs:
+  release-for-linux:
+    runs-on: windows-2022
+    steps:
+      - name: Pull code
+        uses: actions/checkout@v4
+      - name: Setup cmake
+        uses: jwlawson/actions-setup-cmake@v2
+        with:
+          cmake-version: "4.1.x"
+      - name: Use cmake
+        run: cmake --version
+      - name: Build for Windows 10
+        uses: ./.github/actions/ci-windows
+        with:
+          tag: continuous

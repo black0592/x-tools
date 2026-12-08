@@ -22,3 +22,13 @@ CMakePresets.json
 CMakeUserPresets.json
 compile_commands.json
 *.aps
+libs
+bin
+xapps/xprivate
+.DS_Store
+./xprivate
+.VSCodeCounter
+.qmlls.ini
+private.cmake
+private.txt
+/tools
